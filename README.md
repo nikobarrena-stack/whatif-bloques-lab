@@ -9,6 +9,14 @@ Hace que Bloques (whatif-arch.com/bloques) aprenda solo, cada noche, en máquina
 4. **Ajuste:** busca, para cada tipo (persona, coche, árbol…), los parámetros con los que los bloques se parecen más al estilo dibujado a mano (`lab/refstats.json`, solo cifras) y a lo que prefiere la gente que usa la app (valoraciones anónimas).
 5. **Publicación:** guarda los parámetros en `out/resultado.json`. La web los recoge sola.
 
+## Cómo aprende (v2)
+1. **Estilo + fidelidad.** Optimiza que los bloques se parezcan en sus cifras a los dibujados a mano del estudio y, a la vez, que sean fieles a la foto. La fidelidad combina precisión (lo dibujado está en la tinta firme del modelo) y exhaustividad (la tinta firme queda dibujada). Así no puede ganar inventándose líneas.
+2. **Valoraciones con motivo.** Tras descargar, la app pide una nota y, si quieres, el porqué («falta detalle», «sobra detalle», «cara rara», «contorno mal»). Los totales anónimos mueven el objetivo de detalle de cada tipo.
+3. **Uso real.** Lee `uso.json` de la web: solo totales anónimos de qué trazos borra la gente con la goma. Si se borran muchos trazos cortos de un tipo, esos trazos pesan más en la penalización.
+4. **Búsqueda eficaz.** Usa una estrategia evolutiva con paso adaptativo por parámetro (tipo CMA-ES diagonal) sobre seis parámetros, con lotes aleatorios de imágenes en cada generación.
+5. **Sin sobreajuste.** Un 20 % de las imágenes nunca se usa para entrenar. Solo se publica un cambio si mejora sobre esas imágenes, y el informe por tipo queda en `out/resultado.json`.
+6. **Crece cada noche.** Cada ejecución añade imágenes nuevas, con más variedad de personas (mayores, infancia, silla de ruedas, sentadas, en bici…) y de vegetación (gramíneas, arbustos, olivos, pinos…).
+
 ## Cómo llega a la web
 Sin claves ni secretos. El flujo guarda cada noche `out/resultado.json` en este repositorio. La web lo lee una vez al día desde la dirección pública de GitHub, comprueba que cada parámetro esté dentro de su rango y lo aplica con historial. Desde ALDAPPA › Apps se puede volver atrás.
 
