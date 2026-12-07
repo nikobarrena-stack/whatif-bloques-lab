@@ -1,0 +1,36 @@
+# Cada noche: baja imágenes nuevas de licencia libre (CC0 / dominio público), las recorta, afina Bloques
+# y guarda el resultado en out/resultado.json. La web lo lee una vez al día desde este repositorio (sin claves).
+# Seguridad: no hay secretos; el flujo solo puede escribir en este repositorio y no se ejecuta con pull requests de terceros.
+name: Bloques aprende
+on:
+  schedule: [{ cron: '17 2 * * *' }]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: aprende, cancel-in-progress: false }
+jobs:
+  aprende:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Imágenes acumuladas de otras noches
+        uses: actions/cache@v4
+        with: { path: data, key: datos-${{ github.run_id }}, restore-keys: datos- }
+      - run: npm install --no-audit --no-fund
+      - run: pip install mediapipe pillow numpy
+      - run: node lab/motor.mjs
+      - run: node lab/fetch.mjs --n 400
+      - run: python lab/prep.py data/raw data/prep
+      - run: node lab/tune.mjs --data data/prep --minutes 280
+      - name: Guardar el resultado (la web lo recoge sola)
+        run: |
+          git config user.name "bloques-lab"
+          git config user.email "bloques-lab@users.noreply.github.com"
+          git add -f out/resultado.json
+          git commit -m "Aprendizaje $(date -u +%F)" || echo "sin cambios"
+          git push
