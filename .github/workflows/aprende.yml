@@ -3,11 +3,14 @@
 # Seguridad: no hay secretos; el flujo solo puede escribir en este repositorio y no se ejecuta con pull requests de terceros.
 name: Bloques aprende
 on:
-  schedule: [{ cron: '17 2 * * *' }]
-  workflow_dispatch: {}
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: aprende, cancel-in-progress: false }
+concurrency:
+  group: aprende
+  cancel-in-progress: false
 jobs:
   aprende:
     runs-on: ubuntu-latest
@@ -15,12 +18,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with:
+          node-version: 22
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
+        with:
+          python-version: '3.11'
       - name: Imágenes acumuladas de otras noches
         uses: actions/cache@v4
-        with: { path: data, key: datos-${{ github.run_id }}, restore-keys: datos- }
+        with:
+          path: data
+          key: datos-${{ github.run_id }}
+          restore-keys: datos-
       - run: npm install --no-audit --no-fund
       - run: pip install mediapipe pillow numpy
       - run: node lab/motor.mjs
