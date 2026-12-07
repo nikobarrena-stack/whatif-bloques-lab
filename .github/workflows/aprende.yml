@@ -30,7 +30,8 @@ jobs:
           key: datos-${{ github.run_id }}
           restore-keys: datos-
       - run: npm install --no-audit --no-fund
-      - run: pip install mediapipe pillow numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libegl1 libgles2
+      - run: pip install "mediapipe==0.10.14" pillow numpy
       - run: node lab/motor.mjs
       - run: node lab/fetch.mjs --n 400
       - run: python lab/prep.py data/raw data/prep
