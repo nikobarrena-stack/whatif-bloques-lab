@@ -1,0 +1,13 @@
+// imágenes de licencia libre de Wikimedia Commons (solo CC0 y dominio público) por tipo; registra autor, licencia y origen en data/LICENCIAS.csv
+// Uso: node lab/fetch.mjs --n 400   (se acumulan entre ejecuciones gracias a la caché de GitHub Actions)
+import fs from 'node:fs'; import path from 'node:path';
+const N = +(process.argv[process.argv.indexOf('--n') + 1] || 200); const UA = 'bloques-lab/1.0 (https://whatif-arch.com/bloques/)';
+const Q = { persona: ['person walking', 'woman standing full body', 'man standing full body', 'elderly person walking', 'child playing', 'wheelchair user', 'people street'], coche: ['car side view', 'automobile side'], árbol: ['tree isolated', 'olive tree', 'deciduous tree'], planta: ['potted plant', 'agave plant'], silla: ['chair isolated'], perro: ['dog standing'], bici: ['bicycle side view'] };
+const OK = /^(cc0|public domain|pd|cc-zero)/i; fs.mkdirSync('data/raw', { recursive: true }); const lic = 'data/LICENCIAS.csv'; if (!fs.existsSync(lic)) fs.writeFileSync(lic, 'archivo;tipo;licencia;autor;origen\n');
+const have = new Set(fs.readFileSync(lic, 'utf8').split('\n').map((l) => l.split(';')[0])); let got = 0;
+for (const [tipo, qs] of Object.entries(Q)) { fs.mkdirSync(path.join('data/raw', tipo), { recursive: true }); const per = Math.ceil(N / Object.keys(Q).length);
+  let n = 0; for (const q of qs) { if (n >= per) break; const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&gsroffset=' + Math.floor(Math.random() * 200) + '&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200';
+    let j; try { j = await (await fetch(u, { headers: { 'User-Agent': UA } })).json(); } catch (e) { continue; }
+    for (const p of Object.values((j.query || {}).pages || {})) { if (n >= per) break; const ii = (p.imageinfo || [])[0]; if (!ii) continue; const m = ii.extmetadata || {}; const L = (m.LicenseShortName || {}).value || ''; if (!OK.test(L)) continue; const name = p.title.replace(/^File:/, '').replace(/[^\w.-]+/g, '_').slice(0, 80); if (have.has(name)) continue;
+      try { const r = await fetch(ii.thumburl || ii.url, { headers: { 'User-Agent': UA } }); if (!r.ok) continue; fs.writeFileSync(path.join('data/raw', tipo, name), Buffer.from(await r.arrayBuffer())); const autor = ((m.Artist || {}).value || '').replace(/<[^>]+>/g, '').replace(/[;\n]/g, ' ').slice(0, 80); fs.appendFileSync(lic, [name, tipo, L, autor, ii.descriptionurl].join(';') + '\n'); have.add(name); n++; got++; } catch (e) { /* siguiente */ } } } }
+console.log('imágenes nuevas:', got);
