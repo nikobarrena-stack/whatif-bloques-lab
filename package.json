@@ -1,0 +1,13 @@
+{
+  "name": "bloques-lab",
+  "private": true,
+  "type": "module",
+  "description": "Laboratorio de aprendizaje de Bloques (WHAT IF): afina el motor con imágenes de licencia libre en máquinas gratuitas",
+  "scripts": {
+    "motor": "node lab/motor.mjs",
+    "datos": "node lab/fetch.mjs --n 400",
+    "prep": "python lab/prep.py data/raw data/prep",
+    "aprende": "node lab/tune.mjs --data data/prep --minutes 300 --publish"
+  },
+  "dependencies": { "onnxruntime-node": "^1.20.0", "pngjs": "^7.0.0" }
+}
