@@ -6,7 +6,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url); const ort = require('onnxruntime-node'); const { PNG } = require('pngjs');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true) : d; };
-const DATA = arg('data', 'data/prep'), MIN = +arg('minutes', 20), PUB = !!arg('publish', false), ENGINE = arg('engine', 'engine/bloques-core.js'), MODEL = arg('model', 'engine/line-art.onnx');
+const DATA = arg('data', 'data/prep'), MIN = +arg('minutes', 20), PUB = !!arg('publish', false), ENGINE = arg('engine', 'engine/bloques-core.cjs'), MODEL = arg('model', 'engine/line-art.onnx');
 const SITE = process.env.WI_SITE || 'https://whatif-arch.com', TOKEN = process.env.WI_LAB_TOKEN || '';
 const B = require(path.resolve(ENGINE)); const REF = JSON.parse(fs.readFileSync(new URL('./refstats.json', import.meta.url), 'utf8'));
 const t0 = Date.now(); const left = () => MIN * 60000 - (Date.now() - t0);
