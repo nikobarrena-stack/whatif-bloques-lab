@@ -1,0 +1,120 @@
+{
+  "_nota": "Estilo objetivo por tipo (solo cifras, nunca dibujos). persona y niño: mediana de 17 personas en alzado de la biblioteca propia del estudio (bloques_personas-po.3dm): interior/contorno, trazos por 1000 px de contorno, largo medio / diagonal, quiebros por trazo, fracción de trazos cortos. El resto: valores de partida que el uso real irá corrigiendo. Vegetación: se calca la foto con detalle (no símbolo), a afinar con referencias tipo Langarita Navarro.",
+  "persona": {
+    "ratio": 1.875,
+    "dens": 20.6,
+    "largo": 0.099,
+    "quiebros": 0.42,
+    "cortos": 0.12,
+    "fijo": {
+      "manchas": false,
+      "regular": false
+    },
+    "ratioIni": 1.1
+  },
+  "niño": {
+    "ratio": 1.875,
+    "dens": 20.6,
+    "largo": 0.099,
+    "quiebros": 0.42,
+    "cortos": 0.12,
+    "fijo": {
+      "manchas": false,
+      "regular": false
+    },
+    "ratioIni": 1.1
+  },
+  "coche": {
+    "ratio": 1.6,
+    "dens": 10,
+    "largo": 0.11,
+    "quiebros": 0.4,
+    "cortos": 0.15,
+    "fijo": {
+      "ruedas": 2
+    },
+    "ratioIni": 2.2
+  },
+  "bici": {
+    "ratio": 1.6,
+    "dens": 10,
+    "largo": 0.1,
+    "quiebros": 0.4,
+    "cortos": 0.15,
+    "fijo": {
+      "ruedas": 2
+    },
+    "ratioIni": 2
+  },
+  "árbol": {
+    "ratio": 1.2,
+    "dens": 16,
+    "largo": 0.1,
+    "quiebros": 0.7,
+    "cortos": 0.2,
+    "fijo": {
+      "manchas": false,
+      "regular": false
+    },
+    "ratioIni": 1.5,
+    "ini": {
+      "detalle": 0.65
+    }
+  },
+  "planta": {
+    "ratio": 0.8,
+    "dens": 10,
+    "largo": 0.08,
+    "quiebros": 0.8,
+    "cortos": 0.25,
+    "fijo": {
+      "manchas": false,
+      "regular": false
+    },
+    "ratioIni": 1.4
+  },
+  "silla": {
+    "ratio": 1.2,
+    "dens": 9,
+    "largo": 0.12,
+    "quiebros": 0.3,
+    "cortos": 0.15,
+    "ratioIni": 1.6
+  },
+  "mesa": {
+    "ratio": 1.2,
+    "dens": 9,
+    "largo": 0.12,
+    "quiebros": 0.3,
+    "cortos": 0.15,
+    "ratioIni": 1.6
+  },
+  "sofá": {
+    "ratio": 1.2,
+    "dens": 9,
+    "largo": 0.12,
+    "quiebros": 0.3,
+    "cortos": 0.15,
+    "ratioIni": 1.6
+  },
+  "lámpara": {
+    "ratio": 1.1,
+    "dens": 9,
+    "largo": 0.12,
+    "quiebros": 0.3,
+    "cortos": 0.15,
+    "ratioIni": 1.5
+  },
+  "perro": {
+    "ratio": 0.7,
+    "dens": 9,
+    "largo": 0.09,
+    "quiebros": 0.6,
+    "cortos": 0.2,
+    "fijo": {
+      "manchas": false,
+      "regular": false
+    },
+    "ratioIni": 0.7
+  }
+}
