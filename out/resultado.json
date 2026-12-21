@@ -1,5 +1,21 @@
 {
   "tipos": {
+    "silla": {
+      "detalle": 0.5,
+      "ratio": 1.6,
+      "umbral": 0.88,
+      "fuerte": 0.6,
+      "suave": 1,
+      "minLF": 1
+    },
+    "bici": {
+      "detalle": 0.166,
+      "ratio": 3.057,
+      "umbral": 0.832,
+      "fuerte": 0.8,
+      "suave": 1.6,
+      "minLF": 1.474
+    },
     "persona": {
       "detalle": 0.131,
       "ratio": 3.467,
@@ -7,14 +23,6 @@
       "fuerte": 0.8,
       "suave": 0.438,
       "minLF": 0.998
-    },
-    "coche": {
-      "detalle": 0.417,
-      "ratio": 1.734,
-      "umbral": 0.764,
-      "fuerte": 0.528,
-      "suave": 1.031,
-      "minLF": 1.528
     },
     "niño": {
       "detalle": 0.491,
@@ -24,13 +32,13 @@
       "suave": 0.877,
       "minLF": 1.261
     },
-    "bici": {
-      "detalle": 0.166,
-      "ratio": 3.057,
-      "umbral": 0.832,
-      "fuerte": 0.8,
-      "suave": 1.6,
-      "minLF": 1.474
+    "coche": {
+      "detalle": 0.417,
+      "ratio": 1.734,
+      "umbral": 0.764,
+      "fuerte": 0.528,
+      "suave": 1.031,
+      "minLF": 1.528
     },
     "perro": {
       "detalle": 0.287,
@@ -48,14 +56,6 @@
       "suave": 1.6,
       "minLF": 1.177
     },
-    "silla": {
-      "detalle": 0.12,
-      "ratio": 3.088,
-      "umbral": 0.75,
-      "fuerte": 0.47,
-      "suave": 1.302,
-      "minLF": 1.228
-    },
     "árbol": {
       "detalle": 0.773,
       "ratio": 0.863,
@@ -66,72 +66,72 @@
     }
   },
   "informe": {
-    "persona": {
-      "generaciones": 96,
-      "entrenamiento": 150,
-      "validacion": 43,
-      "antes": 0.8985,
-      "despues": 0.9642,
-      "publicado": false
-    },
-    "coche": {
-      "generaciones": 3,
-      "entrenamiento": 37,
-      "validacion": 9,
-      "antes": 1.4593,
-      "despues": 1.2637,
-      "publicado": true
-    },
-    "niño": {
-      "generaciones": 21,
-      "entrenamiento": 48,
-      "validacion": 3,
-      "antes": 1.8091,
-      "despues": 1.9619,
+    "silla": {
+      "generaciones": 7,
+      "entrenamiento": 4,
+      "validacion": 2,
+      "antes": 2.3315,
+      "despues": 3.1146,
       "publicado": false
     },
     "bici": {
-      "generaciones": 1,
-      "entrenamiento": 13,
+      "generaciones": 2,
+      "entrenamiento": 12,
       "validacion": 2,
-      "antes": 1.3108,
-      "despues": 1.3108,
+      "antes": 1.3236,
+      "despues": 1.8159,
+      "publicado": false
+    },
+    "persona": {
+      "generaciones": 77,
+      "entrenamiento": 170,
+      "validacion": 37,
+      "antes": 0.8422,
+      "despues": 0.8422,
+      "publicado": false
+    },
+    "niño": {
+      "generaciones": 14,
+      "entrenamiento": 39,
+      "validacion": 4,
+      "antes": 1.2683,
+      "despues": 1.517,
+      "publicado": false
+    },
+    "coche": {
+      "generaciones": 1,
+      "entrenamiento": 35,
+      "validacion": 11,
+      "antes": 1.449,
+      "despues": 1.449,
       "publicado": false
     },
     "perro": {
       "generaciones": 2,
-      "entrenamiento": 8,
+      "entrenamiento": 10,
       "validacion": 2,
-      "antes": 1.7509,
-      "despues": 1.2952,
-      "publicado": true
+      "antes": 1.4932,
+      "despues": 1.5308,
+      "publicado": false
     },
     "planta": {
-      "generaciones": 11,
-      "entrenamiento": 54,
-      "validacion": 16,
-      "antes": 1.6156,
-      "despues": 1.5935,
-      "publicado": true
-    },
-    "silla": {
-      "generaciones": 2,
-      "entrenamiento": 2,
-      "validacion": 3,
-      "antes": 2.1927,
-      "despues": 2.1403,
-      "publicado": true
+      "generaciones": 7,
+      "entrenamiento": 49,
+      "validacion": 12,
+      "antes": 1.7454,
+      "despues": 1.8762,
+      "publicado": false
     },
     "árbol": {
       "generaciones": 2,
       "entrenamiento": 10,
       "validacion": 2,
-      "antes": 1.3824,
-      "despues": 1.3824,
+      "antes": 0.9602,
+      "despues": 1.0959,
       "publicado": false
     }
   },
   "imgs": 400,
-  "nota": "v2 · 400 imágenes · 4 tipos mejorados",
-  "score": 1.4617
+  "nota": "v2 · 400 imágenes · 0 tipos mejorados",
+  "score": 1.4267
 }
