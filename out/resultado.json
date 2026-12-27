@@ -1,12 +1,12 @@
 {
   "tipos": {
-    "coche": {
-      "detalle": 0.417,
-      "ratio": 1.734,
-      "umbral": 0.764,
-      "fuerte": 0.528,
-      "suave": 1.031,
-      "minLF": 1.528
+    "planta": {
+      "detalle": 0.089,
+      "ratio": 2.032,
+      "umbral": 0.95,
+      "fuerte": 0.532,
+      "suave": 0.821,
+      "minLF": 0.968
     },
     "persona": {
       "detalle": 0.131,
@@ -16,13 +16,13 @@
       "suave": 0.438,
       "minLF": 0.998
     },
-    "silla": {
-      "detalle": 0.5,
-      "ratio": 1.6,
-      "umbral": 0.88,
-      "fuerte": 0.6,
-      "suave": 1,
-      "minLF": 1
+    "coche": {
+      "detalle": 0.417,
+      "ratio": 1.734,
+      "umbral": 0.764,
+      "fuerte": 0.528,
+      "suave": 1.031,
+      "minLF": 1.528
     },
     "bici": {
       "detalle": 0.208,
@@ -31,14 +31,6 @@
       "fuerte": 0.729,
       "suave": 1.55,
       "minLF": 1.8
-    },
-    "planta": {
-      "detalle": 0.089,
-      "ratio": 2.032,
-      "umbral": 0.95,
-      "fuerte": 0.532,
-      "suave": 0.821,
-      "minLF": 0.968
     },
     "perro": {
       "detalle": 0.287,
@@ -63,75 +55,83 @@
       "fuerte": 0.603,
       "suave": 0.68,
       "minLF": 1.071
+    },
+    "silla": {
+      "detalle": 0.214,
+      "ratio": 4,
+      "umbral": 0.754,
+      "fuerte": 0.744,
+      "suave": 1.368,
+      "minLF": 1.078
     }
   },
   "informe": {
-    "coche": {
-      "generaciones": 6,
-      "entrenamiento": 36,
+    "planta": {
+      "generaciones": 28,
+      "entrenamiento": 49,
       "validacion": 11,
-      "antes": 1.5041,
-      "despues": 1.5041,
+      "antes": 1.4178,
+      "despues": 1.4189,
       "publicado": false
     },
     "persona": {
-      "generaciones": 107,
-      "entrenamiento": 161,
-      "validacion": 44,
-      "antes": 0.9074,
-      "despues": 0.9206,
+      "generaciones": 88,
+      "entrenamiento": 174,
+      "validacion": 47,
+      "antes": 0.8989,
+      "despues": 0.9868,
       "publicado": false
     },
-    "silla": {
-      "generaciones": 7,
-      "entrenamiento": 2,
-      "validacion": 2,
-      "antes": 3.2316,
-      "despues": 5.6838,
+    "coche": {
+      "generaciones": 2,
+      "entrenamiento": 35,
+      "validacion": 11,
+      "antes": 1.5041,
+      "despues": 1.7502,
       "publicado": false
     },
     "bici": {
-      "generaciones": 2,
-      "entrenamiento": 13,
+      "generaciones": 1,
+      "entrenamiento": 12,
       "validacion": 2,
-      "antes": 1.5551,
-      "despues": 1.6662,
+      "antes": 1.1151,
+      "despues": 1.587,
       "publicado": false
     },
-    "planta": {
-      "generaciones": 16,
-      "entrenamiento": 51,
-      "validacion": 14,
-      "antes": 1.7758,
-      "despues": 1.7412,
-      "publicado": true
-    },
     "perro": {
-      "generaciones": 3,
+      "generaciones": 2,
       "entrenamiento": 10,
       "validacion": 2,
       "antes": 1.4932,
-      "despues": 1.5363,
+      "despues": 1.4932,
       "publicado": false
     },
     "niño": {
-      "generaciones": 18,
-      "entrenamiento": 41,
+      "generaciones": 12,
+      "entrenamiento": 37,
       "validacion": 4,
       "antes": 0.6754,
-      "despues": 0.6754,
+      "despues": 0.722,
       "publicado": false
     },
     "árbol": {
       "generaciones": 2,
-      "entrenamiento": 7,
+      "entrenamiento": 3,
       "validacion": 2,
-      "antes": 2.3121,
-      "despues": 0.9921,
+      "antes": 1.8156,
+      "despues": 1.8156,
+      "publicado": false
+    },
+    "silla": {
+      "generaciones": 3,
+      "entrenamiento": 3,
+      "validacion": 2,
+      "antes": 6.9349,
+      "despues": 4.4484,
       "publicado": true
     }
   },
   "imgs": 400,
-  "nota": "v2 · 400 imágenes · 2 tipos mejorados",
-  "score": 1.5125
+  "nota": "v2 · 400 imágenes · 1 tipos mejorados",
+  "score": 1.6711
 }
